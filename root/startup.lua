@@ -4,6 +4,7 @@ term.setCursorPos(1, 1)
 local FHS = {
     "/bin",
     "/lib",
+    "/etc",
     "/home"
 }
 
