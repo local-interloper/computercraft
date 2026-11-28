@@ -10,7 +10,7 @@ local tools =
 }
 
 local chat = ai.Chat.new({
-    apiKey = require("/home/.secret/apikey"),
+    apiKey = require("/etc/aiapikey"),
     model = "gpt-6-luna",
     tools = tools,
 })
