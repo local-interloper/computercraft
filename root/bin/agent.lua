@@ -4,7 +4,7 @@ local tools =
 {
     require("/lib/tools.geocoding"),
     require("/lib/tools.forecast"),
-    require("/lib/tools.peripherals"),
+    require("/lib/tools.listperipherals"),
     require("/lib/tools.exploreperipheral"),
     require("/lib/tools.callperipheral"),
 }
@@ -25,14 +25,14 @@ while true do
         goto continue
     end
 
-    local responses, err = chat:send(text)
+    local textualResponses, err = chat:send(text)
 
-    if not responses then
+    if not textualResponses then
         print(err)
         return
     end
 
-    for _, response in ipairs(responses) do
+    for _, response in ipairs(textualResponses) do
         print("AI: " .. response)
     end
 

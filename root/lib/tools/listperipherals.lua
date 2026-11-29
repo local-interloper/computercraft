@@ -3,7 +3,7 @@ local Tool = require("/lib/ai.tool")
 
 return Tool.new(
     s.tool(
-        "peripherals",
+        "listperipherals",
         "Obtains a list of peripherals",
         s.obj({})
     ), function(params)

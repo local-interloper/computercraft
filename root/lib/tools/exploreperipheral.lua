@@ -17,13 +17,11 @@ return Tool.new(
 
         local signatures = {}
 
-        for k, method in pairs(p) do
+        for methodName, method in pairs(p) do
             local nparams = debug.getinfo(method).nparams
-            signatures[k] = table.pack(debug.getlocal(method, nparams))
+            signatures[methodName] = table.pack(debug.getlocal(method, nparams))
         end
 
         return textutils.serialiseJSON(signatures)
     end
 )
-
-

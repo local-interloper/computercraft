@@ -72,13 +72,7 @@ function Chat:send(message)
         content = message
     })
 
-    local reply, err = self:prompt()
-
-    if not reply then
-        return nil, err
-    end
-
-    return self:loop(reply)
+    return self:loop()
 end
 
 ---Prompt
@@ -110,7 +104,7 @@ function Chat:prompt()
     )
 
     if not response then
-        local errorMessage = err .. ": " .. (failedResponse ~= nil and failedResponse.readAll() or "Unknown error")
+        local errorMessage = err .. ": " .. (failedResponse and failedResponse.readAll() or "Unknown error")
         return nil, errorMessage
     end
 
@@ -132,7 +126,13 @@ end
 ---@private
 ---@return string[]? "Textual responses"
 ---@return string "Error"
-function Chat:loop(reply)
+function Chat:loop()
+    local reply, err = self:prompt()
+
+    if not reply then
+        return nil, err
+    end
+
     local textualResponses = {}
 
     while true do
